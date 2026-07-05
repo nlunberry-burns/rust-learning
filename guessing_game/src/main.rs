@@ -9,30 +9,29 @@ fn main() {
 
     let random_number: u8 = rand::thread_rng().gen_range(1..=100);
 
-    println!("The secret number is {random_number}");
-  
-    println!("Please input your guess.");
-    
-    let mut guess = String::with_capacity(10);
+    loop {
+        println!("Please input your guess.");
+        
+        let mut guess = String::with_capacity(10);
 
-    io::stdin()
-        .read_line(&mut guess)
-        .expect("Failed to read line");
+        io::stdin()
+            .read_line(&mut guess)
+            .expect("Failed to read line");
 
-    println!("You guessed: {guess}");
+        println!("You guessed: {guess}");
 
-    let guess: u8 = guess.trim().parse().expect("Invalid conversion");
+        let guess: u8 = match guess.trim().parse() {
+            Ok(number) => number,
+            Err(_) => continue,
+        };
 
-
-    let x = 42;
-    let y = &x;
-
-    println!("x value   = {}", x);
-    println!("&x        = {:p}", &x);
-    println!("y value   = {:p}", y);
-    println!("&y        = {:p}", &y);
-    println!("*y        = {}", *y)
-
-
-
+        match guess.cmp(&random_number) {
+            Ordering::Greater => println!("Too big!"),
+            Ordering::Equal => {
+                println!("Correcto Mundo");
+                break;
+            },
+            Ordering::Less => println!("Too low :("),
+        };
+    }
 }
